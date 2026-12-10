@@ -13,6 +13,7 @@ class MainActivity : Activity() {
     private val red = Color.rgb(255,45,65)
     private lateinit var root: LinearLayout
     private lateinit var table: PoolTable
+    private lateinit var panelHost: LinearLayout
     private var guides = true
     private var power = 60
     private lateinit var status: TextView
@@ -28,6 +29,8 @@ class MainActivity : Activity() {
             tabs.addView(b, LinearLayout.LayoutParams(0, -2, 1f))
         }
         root.addView(tabs)
+        panelHost = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        root.addView(panelHost)
         table = PoolTable()
         root.addView(table, LinearLayout.LayoutParams(-1,0,1f))
         status = TextView(this).apply { text = "PRACTICE MODE • drag the cue and target markers"; setTextColor(Color.LTGRAY); textSize = 12f; setPadding(6,10,6,10) }
@@ -37,7 +40,7 @@ class MainActivity : Activity() {
     }
 
     private fun showTab(tab: String) {
-        root.removeViews(2, root.childCount - 3)
+        panelHost.removeAllViews()
         val panel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(6,8,6,8) }
         fun action(label: String, run: () -> Unit) {
             panel.addView(Button(this).apply { text = label; setOnClickListener { run() } })
@@ -61,7 +64,7 @@ class MainActivity : Activity() {
                 action("RESET APP TABLE") { table.reset(); guides = true; table.guides = true; status.text = "Settings reset." }
             }
         }
-        root.addView(panel,2)
+        panelHost.addView(panel)
     }
 
     inner class PoolTable : View(this) {
